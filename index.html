@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#101821" />
+    <title>Tank Battle</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">ARCADE COMBAT</p>
+          <h1>Tank Battle</h1>
+        </div>
+        <div class="mode-switch" aria-label="选择游戏模式">
+          <button class="mode-button is-active" data-mode="solo" type="button">单人闯关</button>
+          <button class="mode-button" data-mode="versus" type="button">双人对战</button>
+        </div>
+        <button id="restart-button" class="icon-button" type="button" title="重新开始" aria-label="重新开始">↻</button>
+      </header>
+
+      <section class="game-layout" aria-label="坦克大战游戏">
+        <aside class="status-panel" aria-live="polite">
+          <div class="status-block">
+            <span class="status-label">模式</span>
+            <strong id="mode-status">单人闯关</strong>
+          </div>
+          <div class="status-block">
+            <span class="status-label" id="left-label">玩家生命</span>
+            <strong id="left-status">100</strong>
+          </div>
+          <div class="status-block">
+            <span class="status-label" id="right-label">敌军剩余</span>
+            <strong id="right-status">3</strong>
+          </div>
+          <div class="status-block">
+            <span class="status-label">关卡</span>
+            <strong id="level-status">1</strong>
+          </div>
+        </aside>
+
+        <div class="battlefield-wrap">
+          <canvas id="game-canvas" width="960" height="640" aria-label="Tank Battle 战场"></canvas>
+          <div id="overlay" class="overlay is-visible" role="dialog" aria-modal="true" aria-labelledby="overlay-title">
+            <div class="overlay-content">
+              <p class="eyebrow" id="overlay-kicker">准备出击</p>
+              <h2 id="overlay-title">选择模式后开始战斗</h2>
+              <p id="overlay-message">摧毁所有敌军，或邀请另一位玩家同屏对战。</p>
+              <button id="start-button" class="primary-button" type="button">开始游戏</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="controls" aria-label="游戏操作说明">
+        <article class="control-group">
+          <h2>玩家 1</h2>
+          <p><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> 移动</p>
+          <p><kbd>Space</kbd> 射击</p>
+        </article>
+        <article class="control-group two-player-controls">
+          <h2>玩家 2</h2>
+          <p><kbd>↑</kbd><kbd>←</kbd><kbd>↓</kbd><kbd>→</kbd> 移动</p>
+          <p><kbd>Enter</kbd> 射击</p>
+        </article>
+        <article class="control-group objective">
+          <h2>任务</h2>
+          <p id="objective-text">清除敌军，进入下一关。</p>
+        </article>
+      </section>
+    </main>
+    <script src="game.js"></script>
+  </body>
+</html>

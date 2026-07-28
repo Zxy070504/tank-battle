@@ -1,0 +1,75 @@
+:root {
+  color-scheme: dark;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background: #0a1017;
+  color: #e8f0f3;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at 18% 0%, rgba(34, 114, 105, .22), transparent 32rem),
+    radial-gradient(circle at 85% 12%, rgba(202, 109, 44, .16), transparent 27rem),
+    #0a1017;
+}
+
+button { font: inherit; }
+
+.app-shell { width: min(1180px, calc(100% - 32px)); margin: 0 auto; padding: 28px 0 36px; }
+
+.topbar { display: flex; gap: 20px; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+
+h1, h2, p { margin: 0; }
+h1 { font-size: clamp(1.7rem, 4vw, 2.5rem); letter-spacing: -.055em; }
+h2 { font-size: .92rem; letter-spacing: .09em; text-transform: uppercase; }
+.eyebrow, .status-label { color: #79cabc; font-size: .72rem; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; }
+.eyebrow { margin-bottom: 5px; }
+
+.mode-switch { display: flex; padding: 4px; gap: 4px; background: #15212a; border: 1px solid #263842; border-radius: 10px; }
+.mode-button, .icon-button, .primary-button { border: 0; cursor: pointer; transition: transform .15s, background .15s, color .15s; }
+.mode-button { padding: 9px 13px; border-radius: 7px; color: #9fb3bb; background: transparent; font-size: .86rem; font-weight: 700; }
+.mode-button:hover { color: #e8f0f3; }
+.mode-button.is-active { color: #07100f; background: #7ee0cf; }
+.icon-button { width: 42px; height: 42px; color: #d9e5e8; background: #15212a; border: 1px solid #263842; border-radius: 50%; font-size: 1.5rem; }
+.icon-button:hover { transform: rotate(-30deg); background: #203039; }
+
+.game-layout { display: grid; grid-template-columns: 174px 1fr; gap: 16px; }
+.status-panel { display: flex; flex-direction: column; gap: 10px; }
+.status-block { padding: 14px; background: rgba(20, 32, 41, .85); border: 1px solid #263842; border-radius: 10px; }
+.status-label { display: block; margin-bottom: 7px; color: #8da3ab; letter-spacing: .08em; }
+.status-block strong { display: block; color: #f3fbfa; font-size: 1.32rem; }
+
+.battlefield-wrap { position: relative; min-width: 0; overflow: hidden; background: #13251f; border: 1px solid #385348; border-radius: 13px; box-shadow: 0 18px 48px rgba(0, 0, 0, .28); }
+canvas { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; image-rendering: pixelated; }
+
+.overlay { position: absolute; inset: 0; display: grid; place-items: center; padding: 20px; background: rgba(5, 12, 15, .7); backdrop-filter: blur(4px); opacity: 0; pointer-events: none; transition: opacity .2s; }
+.overlay.is-visible { opacity: 1; pointer-events: auto; }
+.overlay-content { width: min(420px, 100%); padding: 30px; text-align: center; background: #14232b; border: 1px solid #43625d; border-radius: 14px; box-shadow: 0 16px 60px rgba(0,0,0,.45); }
+.overlay-content h2 { margin-bottom: 12px; color: #f0fbf8; font-size: 1.35rem; letter-spacing: -.025em; text-transform: none; }
+.overlay-content p:not(.eyebrow) { color: #a9bdc1; line-height: 1.55; }
+.primary-button { margin-top: 22px; padding: 11px 22px; border-radius: 8px; background: #e9a55e; color: #1b1004; font-weight: 900; }
+.primary-button:hover { transform: translateY(-2px); background: #ffc078; }
+
+.controls { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 16px; }
+.control-group { min-height: 108px; padding: 17px; border: 1px solid #263842; border-radius: 10px; background: rgba(18, 29, 37, .72); }
+.control-group h2 { margin-bottom: 10px; color: #cad9d7; }
+.control-group p { color: #91a7ad; font-size: .86rem; line-height: 1.9; }
+kbd { display: inline-grid; min-width: 23px; height: 22px; place-items: center; margin-right: 3px; padding: 0 5px; color: #eafffa; background: #263b41; border: 1px solid #51656a; border-bottom-width: 3px; border-radius: 4px; font-family: inherit; font-size: .7rem; font-weight: 800; }
+
+@media (max-width: 760px) {
+  .app-shell { width: min(100% - 20px, 700px); padding-top: 16px; }
+  .topbar { flex-wrap: wrap; gap: 12px; }
+  .topbar > div:first-child { width: calc(100% - 58px); }
+  .mode-switch { order: 3; width: 100%; }
+  .mode-button { flex: 1; }
+  .game-layout { grid-template-columns: 1fr; }
+  .status-panel { display: grid; grid-template-columns: repeat(2, 1fr); }
+  .status-block { padding: 10px 12px; }
+  .controls { grid-template-columns: 1fr; }
+  .two-player-controls { display: none; }
+  .overlay-content { padding: 23px; }
+}
